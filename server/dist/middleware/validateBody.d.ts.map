@@ -1,0 +1,1 @@
+{"version":3,"file":"validateBody.d.ts","sourceRoot":"","sources":["../../src/middleware/validateBody.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,YAAY,EAAE,OAAO,EAAE,QAAQ,EAAE,MAAM,SAAS,CAAC;AAC/D,OAAO,KAAK,GAAG,MAAM,KAAK,CAAC;AAE3B,QAAA,MAAM,YAAY,GACf,QAAQ,GAAG,CAAC,MAAM,MAClB,KAAK,OAAO,EAAE,KAAK,QAAQ,EAAE,MAAM,YAAY,KAAG,IAwBlD,CAAC;AAEJ,eAAe,YAAY,CAAC"}

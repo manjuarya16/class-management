@@ -1,0 +1,36 @@
+import type { Request, Response } from 'express';
+export declare const normalizeFeeComponentType: (type?: string) => string;
+export declare const normalizeModeForDb: (mode?: string) => "offline" | "online" | "hybrid";
+export declare const normalizeDurationUnitForDb: (unit?: string) => "days" | "weeks" | "months" | "years";
+export declare const normalizeStatusForDb: (status?: string) => "active" | "inactive" | "discontinued";
+export declare const courseService: {
+    list: (req: Request, res: Response) => Promise<void>;
+    getById: (req: Request, res: Response) => Promise<void>;
+    create: (req: Request, res: Response) => Promise<void>;
+    update: (req: Request, res: Response) => Promise<void>;
+    updateStatus: (req: Request, res: Response) => Promise<void>;
+    delete: (req: Request, res: Response) => Promise<void>;
+    listCategories: (req: Request, res: Response) => Promise<void>;
+    createCategory: (req: Request, res: Response) => Promise<void>;
+    updateCategory: (req: Request, res: Response) => Promise<void>;
+    deleteCategory: (req: Request, res: Response) => Promise<void>;
+    listSubjects: (req: Request, res: Response) => Promise<void>;
+    updateSubjectCourses: (req: Request, res: Response) => Promise<void>;
+    createSubject: (req: Request, res: Response) => Promise<void>;
+    updateSubject: (req: Request, res: Response) => Promise<void>;
+    deleteSubject: (req: Request, res: Response) => Promise<void>;
+    assignSubjectsToCourse: (req: Request, res: Response) => Promise<void>;
+    getCourseFees: (req: Request, res: Response) => Promise<void>;
+    getCourseStudentReport: (req: Request, res: Response) => Promise<void>;
+    getCourseStudents: (req: Request, res: Response) => Promise<void>;
+    listLevels: (req: Request, res: Response) => Promise<void>;
+    createLevel: (req: Request, res: Response) => Promise<void>;
+    updateLevel: (req: Request, res: Response) => Promise<void>;
+    deleteLevel: (req: Request, res: Response) => Promise<void>;
+    listFeeTypes: (req: Request, res: Response) => Promise<void>;
+    createFeeType: (req: Request, res: Response) => Promise<void>;
+    updateFeeType: (req: Request, res: Response) => Promise<void>;
+    deleteFeeType: (req: Request, res: Response) => Promise<void>;
+};
+export default courseService;
+//# sourceMappingURL=courseService.d.ts.map

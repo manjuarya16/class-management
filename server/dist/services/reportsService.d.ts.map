@@ -1,0 +1,1 @@
+{"version":3,"file":"reportsService.d.ts","sourceRoot":"","sources":["../../src/services/reportsService.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,OAAO,EAAE,QAAQ,EAAE,MAAM,SAAS,CAAC;AAiBjD,QAAA,MAAM,cAAc;4BACY,OAAO,OAAO,QAAQ,KAAG,OAAO,CAAC,IAAI,CAAC;qBAkD7C,OAAO,OAAO,QAAQ,KAAG,OAAO,CAAC,IAAI,CAAC;CA4F9D,CAAC;AAEF,eAAe,cAAc,CAAC"}

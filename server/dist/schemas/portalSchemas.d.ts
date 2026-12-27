@@ -1,0 +1,73 @@
+import { z } from 'zod';
+export declare const publicEnquirySchema: z.ZodObject<{
+    student_name: z.ZodString;
+    date_of_birth: z.ZodString;
+    gender: z.ZodString;
+    parent_name: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    guardian_phone: z.ZodPreprocess<z.ZodOptional<z.ZodUnion<readonly [z.ZodString, z.ZodLiteral<"">, z.ZodNull]>>, unknown>;
+    guardian_email: z.ZodPreprocess<z.ZodOptional<z.ZodUnion<readonly [z.ZodString, z.ZodLiteral<"">, z.ZodNull]>>, unknown>;
+    phone: z.ZodString;
+    email: z.ZodPreprocess<z.ZodOptional<z.ZodUnion<readonly [z.ZodString, z.ZodLiteral<"">, z.ZodNull]>>, unknown>;
+    city: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    course_id: z.ZodString;
+    branch_id: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    batch_id: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    preferred_contact_time: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    message: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    consent_given: z.ZodPreprocess<z.ZodBoolean, unknown>;
+}, z.core.$loose>;
+export declare const publicAdmissionSchema: z.ZodObject<{
+    student_name: z.ZodString;
+    date_of_birth: z.ZodString;
+    gender: z.ZodDefault<z.ZodString>;
+    phone: z.ZodString;
+    email: z.ZodString;
+    course_id: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    branch_id: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    batch_id: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    mode: z.ZodDefault<z.ZodEnum<{
+        offline: "offline";
+        online: "online";
+        hybrid: "hybrid";
+    }>>;
+    guardian_name: z.ZodString;
+    guardian_phone: z.ZodString;
+    guardian_email: z.ZodPreprocess<z.ZodOptional<z.ZodUnion<readonly [z.ZodString, z.ZodLiteral<"">, z.ZodNull]>>, unknown>;
+    address: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    city: z.ZodString;
+    state: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    pincode: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    previous_school: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    previous_marks: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    remarks: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    declaration_accepted: z.ZodPreprocess<z.ZodBoolean, unknown>;
+    documents: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        name: z.ZodString;
+        mime_type: z.ZodOptional<z.ZodString>;
+        document_type: z.ZodOptional<z.ZodEnum<{
+            student_photo: "student_photo";
+            identity_proof: "identity_proof";
+            academic_record: "academic_record";
+            other_document: "other_document";
+        }>>;
+        content_base64: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>>>;
+    photo_name: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    identity_name: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    marksheet_name: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    other_doc_name: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    academic_year: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    admission_no: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    roll_number: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    admission_date: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    status: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    blood_group: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    religion: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    category: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    caste: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    mother_tongue: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    languages_known: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    photo_url: z.ZodPreprocess<z.ZodOptional<z.ZodNullable<z.ZodString>>, unknown>;
+    photo_base64: z.ZodOptional<z.ZodString>;
+}, z.core.$loose>;
+//# sourceMappingURL=portalSchemas.d.ts.map

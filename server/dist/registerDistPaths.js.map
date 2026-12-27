@@ -1,0 +1,1 @@
+{"version":3,"file":"registerDistPaths.js","sourceRoot":"","sources":["../src/registerDistPaths.ts"],"names":[],"mappings":";;AAAA,mDAA0C;AAE1C,IAAA,yBAAQ,EAAC;IACP,OAAO,EAAE,SAAS;IAClB,KAAK,EAAE;QACL,QAAQ,EAAE,CAAC,GAAG,CAAC;KAChB;IACD,WAAW,EAAE,KAAK;CACnB,CAAC,CAAC"}

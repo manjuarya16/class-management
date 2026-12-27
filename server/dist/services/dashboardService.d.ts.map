@@ -1,0 +1,1 @@
+{"version":3,"file":"dashboardService.d.ts","sourceRoot":"","sources":["../../src/services/dashboardService.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,OAAO,EAAE,QAAQ,EAAE,MAAM,SAAS,CAAC;AAYjD,QAAA,MAAM,gBAAgB;uBACK,OAAO,OAAO,QAAQ,KAAG,OAAO,CAAC,IAAI,CAAC;CA0FhE,CAAC;AAEF,eAAe,gBAAgB,CAAC"}

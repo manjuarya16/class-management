@@ -1,0 +1,34 @@
+import type { Request, Response } from 'express';
+import type { PoolClient } from 'pg';
+import { sendInstituteAdmissionEmail } from '@src/services/smtpSettingsService';
+export declare const ensureStudentCreatedFromApplication: (dbClient: PoolClient, instituteId: string, applicationId: string) => Promise<void>;
+export declare const setAdmissionEmailSenderForTest: (fn?: typeof sendInstituteAdmissionEmail) => void;
+declare const admissionService: {
+    createFromAdmin: (req: Request, res: Response) => Promise<void>;
+    createPaymentOrder: (req: Request, res: Response) => Promise<void>;
+    list: (req: Request, res: Response) => Promise<void>;
+    getById: (req: Request, res: Response) => Promise<void>;
+    listFees: (req: Request, res: Response) => Promise<void>;
+    getWorkflowSummary: (req: Request, res: Response) => Promise<void>;
+    listPayments: (req: Request, res: Response) => Promise<void>;
+    getPaymentProof: (req: Request, res: Response) => Promise<void>;
+    reviewPaymentProof: (req: Request, res: Response) => Promise<void>;
+    recordPayment: (req: Request, res: Response) => Promise<void>;
+    updateEligibility: (req: Request, res: Response) => Promise<void>;
+    updateAllocation: (req: Request, res: Response) => Promise<void>;
+    resendAllocationEmail: (req: Request, res: Response) => Promise<void>;
+    updateStatus: (req: Request, res: Response) => Promise<void>;
+    listDocuments: (req: Request, res: Response) => Promise<void>;
+    downloadDocument: (req: Request, res: Response) => Promise<void>;
+    verifyDocuments: (req: Request, res: Response) => Promise<void>;
+    update: (req: Request, res: Response) => Promise<void>;
+    delete: (req: Request, res: Response) => Promise<void>;
+    cancel: (req: Request, res: Response) => Promise<void>;
+    listRefunds: (req: Request, res: Response) => Promise<void>;
+    createRefund: (req: Request, res: Response) => Promise<void>;
+    razorpayWebhook: (req: Request, res: Response) => Promise<void>;
+    getNextRollNumber: (req: Request, res: Response) => Promise<void>;
+    uploadDocument: (req: Request, res: Response) => Promise<void>;
+};
+export default admissionService;
+//# sourceMappingURL=admissionService.d.ts.map

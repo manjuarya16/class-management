@@ -1,0 +1,1 @@
+{"version":3,"file":"ensureBranchSchema.d.ts","sourceRoot":"","sources":["../../src/db/ensureBranchSchema.ts"],"names":[],"mappings":"AACA,OAAO,KAAK,EAAE,IAAI,EAAE,UAAU,EAAE,MAAM,IAAI,CAAC;AAI3C,eAAO,MAAM,kBAAkB,QAAa,OAAO,CAAC,IAAI,CAmDvD,CAAC;AAEF,eAAO,MAAM,0BAA0B,GACrC,UAAU,IAAI,GAAG,UAAU,EAC3B,aAAa,MAAM,EACnB,WAAW,MAAM,EAAE,KAClB,OAAO,CAAC,OAAO,CAUjB,CAAC"}

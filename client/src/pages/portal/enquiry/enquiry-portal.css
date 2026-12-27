@@ -1,0 +1,2355 @@
+:root,
+.enquiry-page-wrapper {
+  --navy: #082b59;
+  --blue: #145bb8;
+  --sky: #eaf4ff;
+  --gold: #f5b544;
+  --ink: #17263b;
+  --muted: #6e7b8d;
+  --line: #e6edf5;
+  --white: #fff;
+  --shadow: 0 18px 55px rgba(8, 43, 89, 0.12);
+  --radius: 18px;
+}
+
+.enquiry-page-wrapper {
+  box-sizing: border-box;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  overflow-x: hidden;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.enquiry-page-wrapper * {
+  box-sizing: border-box;
+}
+
+.enquiry-page-wrapper h1,
+.enquiry-page-wrapper h2,
+.enquiry-page-wrapper h3,
+.enquiry-page-wrapper h4 {
+  font-family: "Manrope", sans-serif;
+  margin: 0;
+  line-height: 1.15;
+  color: var(--navy);
+}
+
+.enquiry-page-wrapper p {
+  line-height: 1.75;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+
+.enquiry-page-wrapper a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.enquiry-page-wrapper button,
+.enquiry-page-wrapper input,
+.enquiry-page-wrapper select,
+.enquiry-page-wrapper textarea {
+  font: inherit;
+}
+
+.enquiry-page-wrapper .container {
+  width: min(1180px, calc(100% - 44px));
+  margin: auto;
+}
+
+/* Topbar */
+.enquiry-page-wrapper .topbar {
+  background: #06244a;
+  color: #dceaff;
+  font-size: 13px;
+}
+.enquiry-page-wrapper .topbar .container {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.enquiry-page-wrapper .top-left,
+.enquiry-page-wrapper .top-right {
+  display: flex;
+  gap: 23px;
+  align-items: center;
+}
+.enquiry-page-wrapper .topbar i {
+  color: var(--gold);
+  margin-right: 7px;
+}
+.enquiry-page-wrapper .social {
+  display: flex;
+  gap: 14px;
+}
+.enquiry-page-wrapper .social a:hover {
+  color: var(--gold);
+}
+
+/* Header */
+.enquiry-page-wrapper header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #fff;
+  box-shadow: 0 5px 22px rgba(8, 43, 89, 0.07);
+}
+.enquiry-page-wrapper .nav-wrap {
+  height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+.enquiry-page-wrapper .brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 210px;
+}
+.enquiry-page-wrapper .brand-mark {
+  width: 46px;
+  height: 46px;
+  background: var(--navy);
+  border-radius: 14px;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  position: relative;
+}
+.enquiry-page-wrapper .brand-mark:after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  right: -4px;
+  top: -4px;
+}
+.enquiry-page-wrapper .brand strong {
+  font: 800 21px "Manrope", sans-serif;
+  color: var(--navy);
+  letter-spacing: -0.8px;
+  display: block;
+}
+.enquiry-page-wrapper .brand small {
+  font-size: 10px;
+  letter-spacing: 2.2px;
+  color: #8392a5;
+  text-transform: uppercase;
+}
+.enquiry-page-wrapper .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #34445b;
+}
+.enquiry-page-wrapper .nav-links a {
+  transition: 0.25s;
+}
+.enquiry-page-wrapper .nav-links a:hover,
+.enquiry-page-wrapper .nav-links a.active {
+  color: var(--blue);
+}
+.enquiry-page-wrapper .nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.enquiry-page-wrapper .icon-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  color: var(--navy);
+  cursor: pointer;
+}
+.enquiry-page-wrapper .btn {
+  border: 0;
+  border-radius: 7px;
+  padding: 14px 22px;
+  background: var(--blue);
+  color: white;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: 0.25s;
+  box-shadow: 0 9px 20px rgba(20, 91, 184, 0.18);
+}
+.enquiry-page-wrapper .btn:hover {
+  background: var(--navy);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 26px rgba(8, 43, 89, 0.2);
+}
+.enquiry-page-wrapper .btn.gold {
+  background: var(--gold);
+  color: #18283e;
+  box-shadow: none;
+}
+.enquiry-page-wrapper .btn.outline {
+  background: transparent;
+  border: 1px solid #c9d9eb;
+  color: var(--navy);
+  box-shadow: none;
+}
+.enquiry-page-wrapper .btn.small {
+  padding: 11px 16px;
+  font-size: 13px;
+}
+.enquiry-page-wrapper .menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  font-size: 23px;
+  color: var(--navy);
+}
+
+/* Hero */
+.enquiry-page-wrapper .hero {
+  min-height: 660px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(90deg, rgba(4, 28, 59, 0.94) 0%, rgba(4, 28, 59, 0.78) 45%, rgba(4, 28, 59, 0.18) 100%),
+    url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=2000&q=88") center/cover;
+}
+.enquiry-page-wrapper .hero:before {
+  content: "";
+  position: absolute;
+  width: 540px;
+  height: 540px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  right: -130px;
+  top: 60px;
+  animation: orbit 32s linear infinite;
+  pointer-events: none;
+}
+.enquiry-page-wrapper .hero:after {
+  content: "";
+  position: absolute;
+  width: 410px;
+  height: 410px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+  right: -65px;
+  top: 125px;
+  animation: orbit 25s linear infinite reverse;
+  pointer-events: none;
+}
+.enquiry-page-wrapper .hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  padding: 90px 0;
+  color: white;
+  animation: rise 0.9s both;
+  will-change: transform;
+}
+.enquiry-page-wrapper .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--gold);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+.enquiry-page-wrapper .eyebrow:before {
+  content: "";
+  width: 30px;
+  height: 2px;
+  background: var(--gold);
+}
+.enquiry-page-wrapper .hero h1 {
+  font-size: clamp(42px, 6vw, 72px);
+  color: white;
+  letter-spacing: -2.6px;
+  margin-top: 22px;
+}
+.enquiry-page-wrapper .hero h1 span {
+  color: var(--gold);
+}
+.enquiry-page-wrapper .hero p {
+  color: #dce8f7;
+  max-width: 560px;
+  font-size: 17px;
+  margin: 22px 0 30px;
+}
+.enquiry-page-wrapper .hero-buttons {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+.enquiry-page-wrapper .hero .outline {
+  color: white;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.enquiry-page-wrapper .hero .outline:hover {
+  background: white;
+  color: var(--navy);
+}
+.enquiry-page-wrapper .hero-note {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 46px;
+  color: #e5edf8;
+  font-size: 13px;
+}
+.enquiry-page-wrapper .avatar-stack {
+  display: flex;
+  padding-left: 8px;
+}
+.enquiry-page-wrapper .avatar-stack img {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid white;
+  margin-left: -8px;
+}
+.enquiry-page-wrapper .hero-note b {
+  color: white;
+}
+.enquiry-page-wrapper .hero-float {
+  position: absolute;
+  z-index: 2;
+  right: 8%;
+  bottom: 65px;
+  background: white;
+  border-radius: 14px;
+  padding: 17px 20px;
+  box-shadow: var(--shadow);
+  animation: float 4s ease-in-out infinite;
+}
+.enquiry-page-wrapper .hero-float strong {
+  display: block;
+  color: var(--navy);
+  font: 800 25px "Manrope", sans-serif;
+}
+.enquiry-page-wrapper .hero-float span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Quick Strip */
+.enquiry-page-wrapper .quick-strip {
+  position: relative;
+  z-index: 5;
+  margin-top: -38px;
+}
+.enquiry-page-wrapper .quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: white;
+  box-shadow: var(--shadow);
+  border-radius: 13px;
+  overflow: hidden;
+}
+.enquiry-page-wrapper .quick-item {
+  padding: 25px 24px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-right: 1px solid var(--line);
+}
+.enquiry-page-wrapper .quick-item:last-child {
+  border: 0;
+}
+.enquiry-page-wrapper .quick-icon {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 13px;
+  background: var(--sky);
+  display: grid;
+  place-items: center;
+  color: var(--blue);
+  font-size: 19px;
+}
+.enquiry-page-wrapper .quick-item b {
+  display: block;
+  color: var(--navy);
+  font: 800 15px "Manrope", sans-serif;
+}
+.enquiry-page-wrapper .quick-item span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Common Section */
+.enquiry-page-wrapper section {
+  padding: 100px 0;
+}
+.enquiry-page-wrapper .section-head {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 48px;
+}
+.enquiry-page-wrapper .section-head .eyebrow {
+  justify-content: center;
+}
+.enquiry-page-wrapper .section-head h2 {
+  font-size: clamp(30px, 4vw, 43px);
+  letter-spacing: -1.5px;
+  margin-top: 15px;
+}
+.enquiry-page-wrapper .section-head p {
+  font-size: 15px;
+}
+
+/* Academics & Programs Carousel Section */
+.enquiry-page-wrapper .academics-section {
+  background: #f6f4ef;
+  padding: 18px 0 82px;
+  overflow: hidden;
+}
+.enquiry-page-wrapper .academics-section > .container {
+  width: min(1180px, calc(100% - 44px));
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.enquiry-page-wrapper .academics-heading {
+  margin: 0 auto 42px;
+  text-align: center;
+}
+.enquiry-page-wrapper .academics-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #111;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+}
+.enquiry-page-wrapper .academics-eyebrow i {
+  font-size: 17px;
+  color: #08a9d0;
+}
+.enquiry-page-wrapper .academics-heading h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #050505;
+  margin-top: 14px;
+}
+.enquiry-page-wrapper .academics-slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.enquiry-page-wrapper .academics-viewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 5px 0 15px;
+}
+.enquiry-page-wrapper .academics-track {
+  display: flex;
+  align-items: stretch;
+  transition: transform 0.72s cubic-bezier(0.22, 0.75, 0.25, 1);
+  will-change: transform;
+}
+.enquiry-page-wrapper .academic-slide {
+  flex: 0 0 33.333333%;
+  min-width: 0;
+  padding: 0 16px;
+  display: flex;
+}
+.enquiry-page-wrapper .academic-card {
+  width: 100%;
+  height: 100%;
+  min-height: 510px;
+  display: flex;
+  flex-direction: column;
+  padding: 11px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  transition: transform 0.45s cubic-bezier(0.2, 0.75, 0.25, 1), box-shadow 0.45s, border-color 0.35s;
+}
+.enquiry-page-wrapper .academic-card:before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  right: 12px;
+  top: 0;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: #08a9d0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s ease;
+}
+.enquiry-page-wrapper .academic-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 48px rgba(14, 42, 55, 0.12);
+  border-color: rgba(8, 169, 208, 0.28);
+}
+.enquiry-page-wrapper .academic-card:hover:before {
+  transform: scaleX(1);
+}
+.enquiry-page-wrapper .academic-cover {
+  display: block;
+  width: 100%;
+  height: 250px;
+  flex: 0 0 250px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e8edf0;
+  transition: transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.45s;
+}
+.enquiry-page-wrapper .academic-card:hover .academic-cover {
+  transform: scale(1.035);
+  filter: saturate(1.06);
+}
+.enquiry-page-wrapper .academic-info {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 66px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  padding: 24px 18px 16px;
+}
+.enquiry-page-wrapper .academic-icon {
+  font-size: 40px;
+  line-height: 1.1;
+  color: #101010;
+  text-align: center;
+  padding-top: 3px;
+}
+.enquiry-page-wrapper .academic-copy {
+  min-width: 0;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.enquiry-page-wrapper .academic-copy h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(20px, 1.6vw, 26px);
+  line-height: 1.18;
+  color: #090909;
+  font-weight: 700;
+  margin: 0 0 12px;
+  min-height: 32px;
+}
+.enquiry-page-wrapper .academic-copy p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #626262;
+  margin: 0;
+  min-height: 60px;
+}
+.enquiry-page-wrapper .academic-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: auto;
+  padding: 12px 22px;
+  min-height: 46px;
+  max-width: 100%;
+  border: 0;
+  border-radius: 999px;
+  background: #086783;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(8, 103, 131, 0.18);
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.enquiry-page-wrapper .academic-link:hover,
+.enquiry-page-wrapper .academic-link:focus-visible {
+  color: #fff;
+  background: #073d59;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(7, 61, 89, 0.25);
+  outline: none;
+}
+.enquiry-page-wrapper .academic-link:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 10px rgba(7, 61, 89, 0.2);
+}
+.enquiry-page-wrapper .academic-link i {
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: transform 0.25s ease;
+}
+.enquiry-page-wrapper .academic-link:hover i,
+.enquiry-page-wrapper .academic-link:focus-visible i {
+  transform: translateX(4px);
+}
+.enquiry-page-wrapper .academics-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 29px;
+  gap: 10px;
+}
+.enquiry-page-wrapper .academic-dot {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid #08a9d0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: 0.3s;
+  padding: 0;
+}
+.enquiry-page-wrapper .academic-dot.active {
+  width: 25px;
+  border-radius: 10px;
+  background: #08a9d0;
+  transform: none;
+}
+.enquiry-page-wrapper .academic-arrow {
+  position: absolute;
+  z-index: 3;
+  top: 44%;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  color: #075b7b;
+  opacity: 0;
+  background: #fff;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.13);
+  cursor: pointer;
+  transition: opacity 0.25s, transform 0.25s, background 0.25s, color 0.25s;
+}
+.enquiry-page-wrapper .academics-slider:hover .academic-arrow,
+.enquiry-page-wrapper .academic-arrow:focus-visible {
+  opacity: 1;
+}
+.enquiry-page-wrapper .academic-arrow:hover {
+  background: #086783;
+  color: #fff;
+  transform: scale(1.06);
+}
+.enquiry-page-wrapper .academic-prev {
+  left: -5px;
+}
+.enquiry-page-wrapper .academic-next {
+  right: -5px;
+}
+
+/* About Section */
+.enquiry-page-wrapper .about {
+  background: #f5f9fe;
+  overflow: hidden;
+}
+.enquiry-page-wrapper .about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 75px;
+  align-items: center;
+}
+.enquiry-page-wrapper .about-visual {
+  position: relative;
+  min-height: 510px;
+}
+.enquiry-page-wrapper .about-main {
+  width: 78%;
+  height: 450px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.enquiry-page-wrapper .about-small {
+  position: absolute;
+  width: 48%;
+  height: 235px;
+  object-fit: cover;
+  right: 0;
+  bottom: 0;
+  border: 10px solid #f5f9fe;
+  border-radius: 18px;
+}
+.enquiry-page-wrapper .experience {
+  position: absolute;
+  left: -20px;
+  bottom: 55px;
+  background: var(--gold);
+  padding: 20px 24px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.enquiry-page-wrapper .experience strong {
+  font: 800 34px "Manrope", sans-serif;
+  display: block;
+  color: var(--navy);
+}
+.enquiry-page-wrapper .experience span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #34445b;
+}
+.enquiry-page-wrapper .about-copy h2 {
+  font-size: clamp(30px, 4vw, 43px);
+  letter-spacing: -1.5px;
+  margin: 15px 0;
+}
+.enquiry-page-wrapper .about-copy > p {
+  margin-bottom: 25px;
+}
+.enquiry-page-wrapper .check-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 27px 0;
+}
+.enquiry-page-wrapper .check-list div {
+  font-weight: 700;
+  font-size: 13px;
+  color: #34445b;
+}
+.enquiry-page-wrapper .check-list i {
+  color: #1c9a70;
+  margin-right: 8px;
+}
+.enquiry-page-wrapper .about-stats {
+  display: flex;
+  gap: 30px;
+  border-top: 1px solid #dce6f1;
+  padding-top: 25px;
+}
+.enquiry-page-wrapper .about-stats strong {
+  font: 800 27px "Manrope", sans-serif;
+  color: var(--navy);
+  display: block;
+}
+.enquiry-page-wrapper .about-stats span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Campus Section */
+.enquiry-page-wrapper .campus-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  grid-template-rows: 205px 205px;
+  gap: 17px;
+}
+.enquiry-page-wrapper .campus-photo {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.enquiry-page-wrapper .campus-photo:first-child {
+  grid-row: span 2;
+}
+.enquiry-page-wrapper .campus-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.6s;
+}
+.enquiry-page-wrapper .campus-photo:hover img {
+  transform: scale(1.08);
+}
+.enquiry-page-wrapper .campus-photo:after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgba(3, 24, 49, 0.8));
+}
+.enquiry-page-wrapper .campus-photo span {
+  position: absolute;
+  z-index: 1;
+  bottom: 19px;
+  left: 20px;
+  color: white;
+  font: 700 16px "Manrope", sans-serif;
+}
+
+/* Notice Band */
+.enquiry-page-wrapper .notice-band {
+  background: var(--navy);
+  color: white;
+  padding: 35px 0;
+}
+.enquiry-page-wrapper .notice-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+.enquiry-page-wrapper .notice-inner h3 {
+  color: white;
+  font-size: 23px;
+}
+.enquiry-page-wrapper .notice-inner p {
+  color: #b9cce2;
+  margin-top: 6px;
+  font-size: 13px;
+}
+.enquiry-page-wrapper .notice-list {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.enquiry-page-wrapper .notice-pill {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.enquiry-page-wrapper .notice-pill i {
+  color: var(--gold);
+  margin-right: 7px;
+}
+
+/* Faculty Section */
+.enquiry-page-wrapper .faculty-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+.enquiry-page-wrapper .faculty-card {
+  text-align: center;
+}
+.enquiry-page-wrapper .faculty-photo {
+  height: 270px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--sky);
+  position: relative;
+}
+.enquiry-page-wrapper .faculty-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.5s;
+}
+.enquiry-page-wrapper .faculty-card:hover img {
+  transform: scale(1.06);
+}
+.enquiry-page-wrapper .faculty-social {
+  position: absolute;
+  bottom: 13px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: 0.3s;
+}
+.enquiry-page-wrapper .faculty-card:hover .faculty-social {
+  opacity: 1;
+  transform: none;
+}
+.enquiry-page-wrapper .faculty-social a {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: white;
+  color: var(--blue);
+  font-size: 12px;
+  text-decoration: none;
+}
+.enquiry-page-wrapper .faculty-card h3 {
+  font-size: 17px;
+  margin-top: 17px;
+}
+.enquiry-page-wrapper .faculty-card p {
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* Events Section */
+.enquiry-page-wrapper .events {
+  background: #f5f9fe;
+}
+.enquiry-page-wrapper .event-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.enquiry-page-wrapper .event-card {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(8, 43, 89, 0.06);
+}
+.enquiry-page-wrapper .event-img {
+  height: 190px;
+  position: relative;
+}
+.enquiry-page-wrapper .event-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.enquiry-page-wrapper .date-box {
+  position: absolute;
+  left: 17px;
+  bottom: -18px;
+  background: var(--gold);
+  padding: 9px 13px;
+  border-radius: 8px;
+  text-align: center;
+  color: var(--navy);
+  font-weight: 800;
+}
+.enquiry-page-wrapper .date-box b {
+  font: 800 22px "Manrope", sans-serif;
+  display: block;
+}
+.enquiry-page-wrapper .event-body {
+  padding: 30px 22px 22px;
+}
+.enquiry-page-wrapper .event-body h3 {
+  font-size: 18px;
+}
+.enquiry-page-wrapper .event-body p {
+  font-size: 13px;
+}
+.enquiry-page-wrapper .event-info {
+  display: flex;
+  gap: 15px;
+  font-size: 11px;
+  color: #8190a4;
+  margin-top: 16px;
+}
+.enquiry-page-wrapper .event-info i {
+  color: var(--blue);
+  margin-right: 5px;
+}
+
+/* Admission & Enquiry Section */
+.enquiry-page-wrapper .admission {
+  background: linear-gradient(115deg, #082b59 0%, #104d96 100%);
+  position: relative;
+  overflow: hidden;
+}
+.enquiry-page-wrapper .admission:before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  right: -140px;
+  top: -180px;
+  pointer-events: none;
+}
+.enquiry-page-wrapper .admission-grid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: center;
+  width: 100%;
+}
+.enquiry-page-wrapper .admission-copy {
+  width: 100%;
+  max-width: 960px;
+  text-align: center;
+  margin: 0 auto;
+}
+.enquiry-page-wrapper .admission-copy .eyebrow {
+  color: var(--gold);
+  justify-content: center;
+}
+.enquiry-page-wrapper .admission-copy h2 {
+  font-size: clamp(32px, 4vw, 44px);
+  color: white;
+  margin-top: 14px;
+  letter-spacing: -1px;
+}
+.enquiry-page-wrapper .admission-copy p {
+  color: #c3d7ee;
+  max-width: 720px;
+  margin: 12px auto 0;
+  font-size: 15px;
+}
+.enquiry-page-wrapper .admission-points {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+.enquiry-page-wrapper .admission-points div {
+  color: white;
+  font-weight: 600;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 11px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+}
+.enquiry-page-wrapper .admission-points i {
+  color: var(--gold);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.enquiry-page-wrapper .admission-portal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 22px;
+}
+.enquiry-page-wrapper .admission-payment-note {
+  font-size: 12px !important;
+  line-height: 1.6;
+  margin: 14px auto 0 !important;
+  color: #d4e4f5 !important;
+  text-align: center;
+}
+.enquiry-page-wrapper .form-card {
+  background: white;
+  border-radius: 17px;
+  padding: 34px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  min-width: 0;
+}
+.enquiry-page-wrapper .form-card h3 {
+  font-size: 24px;
+  margin-bottom: 7px;
+}
+.enquiry-page-wrapper .form-card > p {
+  font-size: 13px;
+  margin: 0 0 23px;
+}
+.enquiry-page-wrapper .admission-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  background: #eef3f6;
+  border-radius: 7px;
+  margin-bottom: 22px;
+}
+.enquiry-page-wrapper .admission-tab {
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #718096;
+  padding: 11px 12px;
+  font: 700 13px "Manrope", sans-serif;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+}
+.enquiry-page-wrapper .admission-tab.active {
+  background: #10a9b7;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(16, 169, 183, 0.2);
+}
+.enquiry-page-wrapper .admission-tab-panel[hidden] {
+  display: none;
+}
+.enquiry-page-wrapper .admission-tab-panel h3 {
+  margin-top: 0;
+}
+.enquiry-page-wrapper .form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.enquiry-page-wrapper .field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.enquiry-page-wrapper .field.full {
+  grid-column: 1 / -1;
+}
+.enquiry-page-wrapper .field.col-span-2 {
+  grid-column: span 2;
+}
+.enquiry-page-wrapper .field label {
+  font-size: 11px;
+  font-weight: 800;
+  color: #42536a;
+}
+.enquiry-page-wrapper .field input:not([type="checkbox"]):not([type="radio"]),
+.enquiry-page-wrapper .field select,
+.enquiry-page-wrapper .field textarea {
+  width: 100%;
+  border: 1px solid #dce5ef;
+  border-radius: 7px;
+  padding: 12px 13px;
+  outline: none;
+  background: #fbfdff;
+  color: #33445a;
+  font-size: 13px;
+  font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.enquiry-page-wrapper .field input:not([type="checkbox"]):not([type="radio"]):focus,
+.enquiry-page-wrapper .field select:focus,
+.enquiry-page-wrapper .field textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(20, 91, 184, 0.09);
+}
+.enquiry-page-wrapper .field input.has-error,
+.enquiry-page-wrapper .field select.has-error,
+.enquiry-page-wrapper .field textarea.has-error {
+  border-color: #ef4444 !important;
+  background: #fef2f2 !important;
+}
+.enquiry-page-wrapper .field-error {
+  color: #dc2626;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1.3;
+}
+.enquiry-page-wrapper .field-error i {
+  font-size: 11px;
+}
+.enquiry-page-wrapper input[type="checkbox"],
+.enquiry-page-wrapper .field input[type="checkbox"],
+.enquiry-page-wrapper .checkbox-field input[type="checkbox"] {
+  appearance: auto !important;
+  -webkit-appearance: checkbox !important;
+  width: 19px !important;
+  height: 19px !important;
+  min-width: 19px !important;
+  min-height: 19px !important;
+  max-width: 19px !important;
+  max-height: 19px !important;
+  padding: 0 !important;
+  margin: 2px 0 0 0 !important;
+  border: 1.5px solid #94a3b8 !important;
+  border-radius: 4px !important;
+  background-color: #ffffff !important;
+  cursor: pointer !important;
+  accent-color: var(--blue, #145bb8) !important;
+  flex-shrink: 0 !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  box-shadow: none !important;
+}
+.enquiry-page-wrapper .checkbox-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 0;
+}
+.enquiry-page-wrapper .portal-checkbox-label {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+  line-height: 1.45 !important;
+}
+.enquiry-page-wrapper .portal-checkbox-label span {
+  flex: 1;
+}
+.enquiry-page-wrapper .portal-checkbox-label:hover input[type="checkbox"] {
+  border-color: var(--blue, #145bb8) !important;
+}
+.enquiry-page-wrapper .form-card .btn {
+  width: 100%;
+  margin-top: 18px;
+}
+.enquiry-page-wrapper .form-message {
+  font-size: 12px;
+  color: #16845f;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #eff8f4;
+  border: 1px solid #cce9dc;
+}
+.enquiry-page-wrapper .form-message.error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+/* News Section */
+.enquiry-page-wrapper .news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 23px;
+}
+.enquiry-page-wrapper .news-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: 0.3s;
+  background: #fff;
+}
+.enquiry-page-wrapper .news-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+.enquiry-page-wrapper .news-card img {
+  width: 100%;
+  height: 205px;
+  object-fit: cover;
+}
+.enquiry-page-wrapper .news-body {
+  padding: 22px;
+}
+.enquiry-page-wrapper .news-meta {
+  font-size: 11px;
+  color: var(--blue);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.enquiry-page-wrapper .news-body h3 {
+  font-size: 18px;
+  margin-top: 11px;
+}
+.enquiry-page-wrapper .news-body p {
+  font-size: 13px;
+}
+.enquiry-page-wrapper .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 800;
+  margin-top: 18px;
+}
+.enquiry-page-wrapper .text-link i {
+  transition: 0.2s;
+}
+.enquiry-page-wrapper .text-link:hover i {
+  transform: translateX(5px);
+}
+
+/* CTA Section */
+.enquiry-page-wrapper .cta {
+  padding: 62px 0;
+  background: #f4f8fd;
+}
+.enquiry-page-wrapper .cta-inner {
+  background: var(--gold);
+  border-radius: 17px;
+  padding: 42px 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  position: relative;
+  overflow: hidden;
+}
+.enquiry-page-wrapper .cta-inner:after {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border: 1px solid rgba(8, 43, 89, 0.17);
+  border-radius: 50%;
+  right: 28%;
+  top: -130px;
+  pointer-events: none;
+}
+.enquiry-page-wrapper .cta h2 {
+  font-size: 29px;
+  max-width: 600px;
+  color: var(--navy);
+}
+.enquiry-page-wrapper .cta p {
+  color: #48556a;
+  font-size: 13px;
+}
+.enquiry-page-wrapper .cta .btn {
+  background: var(--navy);
+  white-space: nowrap;
+}
+
+/* Footer */
+.enquiry-page-wrapper footer {
+  background: #061f40;
+  color: #c5d4e6;
+  padding: 75px 0 0;
+}
+.enquiry-page-wrapper .footer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr 1.2fr;
+  gap: 45px;
+  padding-bottom: 55px;
+}
+.enquiry-page-wrapper .footer-brand .brand strong {
+  color: white;
+}
+.enquiry-page-wrapper .footer-brand .brand small {
+  color: #a9bed7;
+}
+.enquiry-page-wrapper .footer-brand p {
+  color: #9eb2ca;
+  font-size: 13px;
+  max-width: 290px;
+  margin: 22px 0;
+}
+.enquiry-page-wrapper .footer-social {
+  display: flex;
+  gap: 9px;
+}
+.enquiry-page-wrapper .footer-social a {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 12px;
+  text-decoration: none;
+}
+.enquiry-page-wrapper .footer-col h4 {
+  color: white;
+  font-size: 15px;
+  margin-bottom: 22px;
+}
+.enquiry-page-wrapper .footer-col a {
+  display: block;
+  color: #a9bed7;
+  font-size: 13px;
+  margin: 13px 0;
+  transition: 0.2s;
+}
+.enquiry-page-wrapper .footer-col a:hover {
+  color: var(--gold);
+  padding-left: 4px;
+}
+.enquiry-page-wrapper .footer-col p {
+  font-size: 13px;
+  color: #a9bed7;
+  margin: 0 0 15px;
+}
+.enquiry-page-wrapper .subscribe {
+  display: flex;
+  margin-top: 15px;
+}
+.enquiry-page-wrapper .subscribe input {
+  min-width: 0;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 6px 0 0 6px;
+  outline: 0;
+  background: #fff;
+  color: var(--ink);
+}
+.enquiry-page-wrapper .subscribe button {
+  border: 0;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 0 15px;
+  border-radius: 0 6px 6px 0;
+  cursor: pointer;
+}
+.enquiry-page-wrapper .copyright {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #829bb8;
+  font-size: 12px;
+}
+
+/* Modals & Dialogs */
+.enquiry-page-wrapper .modal,
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 19, 39, 0.72);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.enquiry-page-wrapper .modal.open,
+.modal.open {
+  display: flex;
+}
+.enquiry-page-wrapper .modal-box,
+.modal-box {
+  width: min(500px, 100%);
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  position: relative;
+  animation: rise 0.3s;
+}
+.enquiry-page-wrapper .modal-close,
+.modal-close {
+  position: absolute;
+  right: 18px;
+  top: 15px;
+  border: 0;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--navy);
+}
+.enquiry-page-wrapper .modal-box h3,
+.modal-box h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+.enquiry-page-wrapper .modal-box p,
+.modal-box p {
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+.enquiry-page-wrapper .track-result,
+.track-result {
+  margin-top: 15px;
+  padding: 15px;
+  background: #eff8f4;
+  border-radius: 8px;
+  color: #18734f;
+  font-size: 13px;
+}
+
+/* Multi-step Portal Modal */
+.enquiry-page-wrapper .portal-modal,
+.portal-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  background: rgba(4, 19, 39, 0.76);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.enquiry-page-wrapper .portal-modal.open,
+.portal-modal.open {
+  display: flex;
+}
+.enquiry-page-wrapper .portal-dialog,
+.portal-dialog {
+  width: min(760px, 100%);
+  max-height: 92vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 18px;
+  padding: 30px;
+  position: relative;
+  animation: rise 0.3s;
+}
+.enquiry-page-wrapper .portal-dialog h3,
+.portal-dialog h3 {
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+.enquiry-page-wrapper .portal-dialog > p,
+.portal-dialog > p {
+  font-size: 13px;
+  margin: 0 0 22px;
+}
+.enquiry-page-wrapper .portal-close,
+.portal-close {
+  position: absolute;
+  right: 18px;
+  top: 13px;
+  border: 0;
+  background: transparent;
+  font-size: 25px;
+  color: var(--navy);
+  cursor: pointer;
+}
+.enquiry-page-wrapper .portal-progress,
+.portal-progress {
+  display: flex;
+  gap: 8px;
+  margin: 18px 0 24px;
+}
+.enquiry-page-wrapper .portal-progress span,
+.portal-progress span {
+  height: 5px;
+  border-radius: 10px;
+  background: #e6edf5;
+  flex: 1;
+}
+.enquiry-page-wrapper .portal-progress span.active,
+.portal-progress span.active {
+  background: var(--blue);
+}
+.enquiry-page-wrapper .portal-step,
+.portal-step {
+  display: none;
+}
+.enquiry-page-wrapper .portal-step.active,
+.portal-step.active {
+  display: block;
+}
+.enquiry-page-wrapper .portal-step h4,
+.portal-step h4 {
+  font-size: 16px;
+  margin: 0 0 15px;
+}
+.enquiry-page-wrapper .portal-form-grid,
+.portal-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+.enquiry-page-wrapper .portal-form-grid .field.full,
+.portal-form-grid .field.full {
+  grid-column: 1 / -1;
+}
+.enquiry-page-wrapper .portal-footer-actions,
+.portal-footer-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 22px;
+}
+.enquiry-page-wrapper .upload-box,
+.upload-box {
+  border: 1px dashed #9bb6d5;
+  background: #f7fbff;
+  padding: 17px;
+  border-radius: 10px;
+}
+.enquiry-page-wrapper .upload-box label,
+.upload-box label {
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--navy);
+}
+.enquiry-page-wrapper .upload-box input,
+.upload-box input {
+  display: block;
+  margin-top: 10px;
+  width: 100%;
+  font-size: 12px;
+}
+.enquiry-page-wrapper .portal-success,
+.portal-success {
+  background: #eff8f4;
+  border: 1px solid #cce9dc;
+  color: #176b4d;
+  padding: 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-top: 15px;
+}
+.enquiry-page-wrapper .application-next-note,
+.application-next-note {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #61748b;
+  background: #f5f9fe;
+  border: 1px solid #e2ebf5;
+  border-radius: 9px;
+  padding: 12px;
+  margin-top: 13px;
+}
+.enquiry-page-wrapper .application-next-note i,
+.application-next-note i {
+  color: var(--blue);
+  margin: 0 5px;
+}
+
+/* Animations & Scroll Reveals */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+.delay-1 {
+  transition-delay: 0.12s;
+}
+.delay-2 {
+  transition-delay: 0.24s;
+}
+.delay-3 {
+  transition-delay: 0.36s;
+}
+
+.back-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 45px;
+  height: 45px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 16px;
+  z-index: 900;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: 0.3s;
+  box-shadow: var(--shadow);
+  display: grid;
+  place-items: center;
+}
+.back-top.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1000px) {
+  .enquiry-page-wrapper .nav-links {
+    gap: 15px;
+  }
+  .enquiry-page-wrapper .nav-links a {
+    font-size: 12px;
+  }
+  .enquiry-page-wrapper .nav-actions .btn {
+    padding: 12px 15px;
+  }
+  .enquiry-page-wrapper .quick-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .enquiry-page-wrapper .quick-item:nth-child(2) {
+    border-right: 0;
+  }
+  .enquiry-page-wrapper .quick-item:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+  .enquiry-page-wrapper .about-grid {
+    gap: 40px;
+  }
+  .enquiry-page-wrapper .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .enquiry-page-wrapper .admission-grid {
+    gap: 35px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .enquiry-page-wrapper .academics-section > .container {
+    width: min(1180px, calc(100% - 36px));
+  }
+  .enquiry-page-wrapper .academic-slide {
+    flex-basis: 50%;
+    padding: 0 12px;
+  }
+  .enquiry-page-wrapper .academic-card {
+    min-height: 480px;
+  }
+  .enquiry-page-wrapper .academic-cover {
+    height: 220px;
+    flex-basis: 220px;
+  }
+  .enquiry-page-wrapper .academic-info {
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 13px;
+    padding: 22px 12px 14px;
+  }
+  .enquiry-page-wrapper .academic-copy h3 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 760px) {
+  .enquiry-page-wrapper .container {
+    width: min(100% - 32px, 560px);
+  }
+  .enquiry-page-wrapper .topbar .container {
+    height: auto;
+    padding: 9px 0;
+  }
+  .enquiry-page-wrapper .top-left {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .enquiry-page-wrapper .top-left span:nth-child(2) {
+    display: none;
+  }
+  .enquiry-page-wrapper .top-right {
+    display: none;
+  }
+  .enquiry-page-wrapper .nav-wrap {
+    height: 72px;
+  }
+  .enquiry-page-wrapper .menu-toggle {
+    display: block;
+  }
+  .enquiry-page-wrapper .nav-links {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 18px 24px 24px;
+    box-shadow: 0 15px 25px rgba(8, 43, 89, 0.12);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .enquiry-page-wrapper .nav-links.open {
+    display: flex;
+  }
+  .enquiry-page-wrapper .nav-actions .icon-btn {
+    display: none;
+  }
+  .enquiry-page-wrapper .nav-actions .btn {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+  .enquiry-page-wrapper .brand {
+    min-width: 0;
+  }
+  .enquiry-page-wrapper .brand strong {
+    font-size: 18px;
+  }
+  .enquiry-page-wrapper .hero {
+    min-height: 630px;
+    background-position: 60% center;
+  }
+  .enquiry-page-wrapper .hero-content {
+    padding: 75px 0;
+  }
+  .enquiry-page-wrapper .hero h1 {
+    font-size: 44px;
+    letter-spacing: -1.7px;
+  }
+  .enquiry-page-wrapper .hero p {
+    font-size: 15px;
+  }
+  .enquiry-page-wrapper .hero-float {
+    right: 16px;
+    bottom: 25px;
+    padding: 12px 15px;
+  }
+  .enquiry-page-wrapper .quick-strip {
+    margin-top: 0;
+  }
+  .enquiry-page-wrapper .quick-grid {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .enquiry-page-wrapper .quick-item {
+    padding: 17px 12px;
+    gap: 10px;
+  }
+  .enquiry-page-wrapper .quick-icon {
+    width: 39px;
+    height: 39px;
+    font-size: 15px;
+  }
+  .enquiry-page-wrapper .quick-item b {
+    font-size: 12px;
+  }
+  .enquiry-page-wrapper .quick-item span {
+    font-size: 10px;
+  }
+  .enquiry-page-wrapper section {
+    padding: 72px 0;
+  }
+  .enquiry-page-wrapper .section-head {
+    margin-bottom: 32px;
+  }
+  .enquiry-page-wrapper .event-grid,
+  .enquiry-page-wrapper .news-grid {
+    grid-template-columns: 1fr;
+  }
+  .enquiry-page-wrapper .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .enquiry-page-wrapper .about-visual {
+    min-height: 410px;
+  }
+  .enquiry-page-wrapper .about-main {
+    height: 360px;
+  }
+  .enquiry-page-wrapper .about-small {
+    height: 175px;
+  }
+  .enquiry-page-wrapper .experience {
+    left: 0;
+    bottom: 30px;
+  }
+  .enquiry-page-wrapper .about-copy h2 {
+    font-size: 34px;
+  }
+  .enquiry-page-wrapper .campus-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 190px 160px 160px;
+  }
+  .enquiry-page-wrapper .campus-photo:first-child {
+    grid-row: span 2;
+  }
+  .enquiry-page-wrapper .notice-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .enquiry-page-wrapper .faculty-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 14px;
+  }
+  .enquiry-page-wrapper .faculty-photo {
+    height: 210px;
+  }
+  .enquiry-page-wrapper .form-card {
+    padding: 24px 18px;
+  }
+  .enquiry-page-wrapper .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .enquiry-page-wrapper .field.full {
+    grid-column: auto;
+  }
+  .enquiry-page-wrapper .cta-inner {
+    padding: 30px 24px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .enquiry-page-wrapper .cta h2 {
+    font-size: 25px;
+  }
+  .enquiry-page-wrapper .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 20px;
+  }
+  .enquiry-page-wrapper .copyright {
+    flex-direction: column;
+  }
+  .enquiry-page-wrapper .about-stats {
+    gap: 18px;
+  }
+  .enquiry-page-wrapper .about-stats strong {
+    font-size: 23px;
+  }
+  .enquiry-page-wrapper .portal-dialog,
+  .portal-dialog {
+    padding: 24px 18px;
+  }
+  .enquiry-page-wrapper .portal-form-grid,
+  .portal-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .enquiry-page-wrapper .portal-form-grid .field.full,
+  .portal-form-grid .field.full {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .enquiry-page-wrapper .academics-section {
+    padding: 40px 0 62px;
+  }
+  .enquiry-page-wrapper .academics-section > .container {
+    width: calc(100% - 32px);
+  }
+  .enquiry-page-wrapper .academics-heading {
+    margin-bottom: 27px;
+  }
+  .enquiry-page-wrapper .academics-heading h2 {
+    font-size: clamp(32px, 8vw, 42px);
+    padding: 0 5px;
+  }
+  .enquiry-page-wrapper .academics-slider {
+    padding: 0 1px;
+  }
+  .enquiry-page-wrapper .academic-slide {
+    flex-basis: 100%;
+    padding: 0 3px;
+  }
+  .enquiry-page-wrapper .academic-card {
+    min-height: 0;
+    height: auto;
+    padding: 9px;
+    border-radius: 14px;
+  }
+  .enquiry-page-wrapper .academic-cover {
+    height: clamp(205px, 58vw, 270px);
+    flex-basis: clamp(205px, 58vw, 270px);
+  }
+  .enquiry-page-wrapper .academic-info {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 12px;
+    padding: 22px 10px 14px;
+  }
+  .enquiry-page-wrapper .academic-icon {
+    font-size: 34px;
+  }
+  .enquiry-page-wrapper .academic-copy h3 {
+    font-size: 22px;
+    min-height: 0;
+    margin-bottom: 10px;
+  }
+  .enquiry-page-wrapper .academic-copy p {
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 0;
+    margin-bottom: 20px;
+  }
+  .enquiry-page-wrapper .academic-link {
+    margin-top: 0;
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 13px;
+  }
+  .enquiry-page-wrapper .academic-arrow {
+    opacity: 1;
+    top: 37%;
+    width: 38px;
+    height: 38px;
+  }
+  .enquiry-page-wrapper .academic-prev {
+    left: 7px;
+  }
+  .enquiry-page-wrapper .academic-next {
+    right: 7px;
+  }
+  .enquiry-page-wrapper .academics-dots {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .enquiry-page-wrapper .hero h1 {
+    font-size: 38px;
+  }
+  .enquiry-page-wrapper .hero-buttons .btn {
+    width: 100%;
+  }
+  .enquiry-page-wrapper .quick-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .enquiry-page-wrapper .faculty-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .enquiry-page-wrapper .faculty-photo {
+    height: 180px;
+  }
+  .enquiry-page-wrapper .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .enquiry-page-wrapper .check-list {
+    grid-template-columns: 1fr;
+  }
+  .enquiry-page-wrapper .about-stats {
+    flex-wrap: wrap;
+  }
+  .enquiry-page-wrapper .admission-tab {
+    font-size: 12px;
+    padding: 10px 6px;
+  }
+}
+
+/* Tabbed Multi-step Form Stepper */
+.enquiry-page-wrapper .form-stepper {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.enquiry-page-wrapper .form-stepper::-webkit-scrollbar {
+  height: 4px;
+}
+.enquiry-page-wrapper .form-stepper::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+.enquiry-page-wrapper .stepper-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #718096;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #f1f5f9;
+  white-space: nowrap;
+  transition: 0.25s;
+  cursor: pointer;
+  border: 0;
+  flex-shrink: 0;
+}
+.enquiry-page-wrapper .stepper-pill.active {
+  background: var(--navy);
+  color: #fff;
+}
+.enquiry-page-wrapper .stepper-pill.completed {
+  background: #dcfce7;
+  color: #15803d;
+}
+.enquiry-page-wrapper .stepper-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+  display: inline-grid;
+  place-items: center;
+  font-size: 11px;
+}
+.enquiry-page-wrapper .stepper-pill.active .stepper-num {
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 800;
+}
+.enquiry-page-wrapper .stepper-pill.completed .stepper-num {
+  background: #16a34a;
+  color: #fff;
+}
+.enquiry-page-wrapper .form-step-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+.enquiry-page-wrapper .form-step-actions .btn {
+  width: auto !important;
+  margin-top: 0 !important;
+}
+.enquiry-page-wrapper .portal-photo-upload-btn,
+.enquiry-page-wrapper .portal-btn-inline {
+  width: auto !important;
+  margin-top: 0 !important;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* -------------------------------------------------------------------------
+ * ADMISSION COURSE FEES, INSTALLMENTS & RAZORPAY PAYMENT STYLES
+ * ------------------------------------------------------------------------- */
+.enquiry-page-wrapper .portal-fee-panel {
+  grid-column: 1 / -1;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 6px;
+  margin-bottom: 8px;
+}
+
+.enquiry-page-wrapper .portal-fee-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 1px dashed #cbd5e1;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.enquiry-page-wrapper .portal-fee-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.enquiry-page-wrapper .portal-fee-total-badge {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.enquiry-page-wrapper .portal-fee-components-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.enquiry-page-wrapper .portal-fee-item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #334155;
+}
+
+.enquiry-page-wrapper .portal-fee-item.highlight-apply {
+  border-color: #f59e0b;
+  background: #fffbeb;
+  color: #b45309;
+  font-weight: 700;
+}
+
+.enquiry-page-wrapper .portal-plan-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+@media (max-width: 640px) {
+  .enquiry-page-wrapper .portal-plan-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.enquiry-page-wrapper .portal-plan-card {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.enquiry-page-wrapper .portal-plan-card:hover {
+  border-color: #93c5fd;
+}
+
+.enquiry-page-wrapper .portal-plan-card.active {
+  border-color: #2563eb;
+  background: #f0f7ff;
+}
+
+.enquiry-page-wrapper .portal-plan-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.enquiry-page-wrapper .portal-plan-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+.enquiry-page-wrapper .portal-plan-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 12px;
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.enquiry-page-wrapper .portal-plan-card.active .portal-plan-badge {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.enquiry-page-wrapper .portal-plan-amount {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 4px;
+}
+
+.enquiry-page-wrapper .portal-plan-desc {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.enquiry-page-wrapper .portal-installment-pills {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.enquiry-page-wrapper .portal-installment-pill {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.enquiry-page-wrapper .portal-installment-pill.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.enquiry-page-wrapper .portal-schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 12px;
+  border: 1px solid #e2e8f0;
+  margin-top: 10px;
+}
+
+.enquiry-page-wrapper .portal-schedule-table th {
+  background: #f1f5f9;
+  padding: 8px 12px;
+  text-align: left;
+  font-weight: 700;
+  color: #475569;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.enquiry-page-wrapper .portal-schedule-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #1e293b;
+}
+
+.enquiry-page-wrapper .portal-schedule-table tr:last-child td {
+  border-bottom: none;
+}
+
+.enquiry-page-wrapper .portal-schedule-table .due-today {
+  color: #16a34a;
+  font-weight: 700;
+}
+
+/* Payment Method Selection Card */
+.enquiry-page-wrapper .portal-payment-selection-box {
+  grid-column: 1 / -1;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+.enquiry-page-wrapper .portal-payment-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+  .enquiry-page-wrapper .portal-payment-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+.enquiry-page-wrapper .portal-payment-option {
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.enquiry-page-wrapper .portal-payment-option.active {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.enquiry-page-wrapper .portal-payment-option input[type="radio"] {
+  margin-top: 3px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}

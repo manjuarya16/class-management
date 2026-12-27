@@ -1,0 +1,209 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.requireRecordScope = exports.requirePermission = exports.requireAnyPermission = void 0;
+const db_1 = __importDefault(require("@src/db/db"));
+const ensureBranchSchema_1 = require("@src/db/ensureBranchSchema");
+const permissionHelper_1 = require("@src/services/permissionHelper");
+const userScope_1 = require("@src/utils/userScope");
+const checkRule = (permissions, moduleKey, action) => {
+    const entry = permissions?.[moduleKey];
+    if (!entry)
+        return false;
+    return Boolean(entry[action]);
+};
+const requireAnyPermission = (rules) => (req, res, next) => {
+    const user = req.user;
+    if (!user) {
+        res.status(401).json({ success: false, message: 'Authentication required' });
+        return;
+    }
+    if (user.is_full_admin === true ||
+        (0, permissionHelper_1.isFullAdminRole)(user.role_name, user.id, user.institute_id)) {
+        next();
+        return;
+    }
+    const allowed = rules.some(([mod, act]) => checkRule(user.permissions, mod, act));
+    if (allowed) {
+        next();
+        return;
+    }
+    const firstRule = rules[0];
+    const label = firstRule ? `${firstRule[0]} (${firstRule[1].replace('can_', '')})` : 'this resource';
+    res.status(403).json({
+        success: false,
+        message: `Permission denied: your role does not allow ${label} access.`,
+    });
+};
+exports.requireAnyPermission = requireAnyPermission;
+const requirePermission = (moduleKey, action) => {
+    const keys = Array.isArray(moduleKey) ? moduleKey : [moduleKey];
+    return (0, exports.requireAnyPermission)(keys.map((key) => [key, action]));
+};
+exports.requirePermission = requirePermission;
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const requireRecordScope = (entity, paramName = 'id') => async (req, res, next) => {
+    const scope = (0, userScope_1.getUserScope)(req);
+    if (!scope.isBranchRestricted && !scope.isBatchRestricted && !scope.isCourseRestricted) {
+        next();
+        return;
+    }
+    const user = req.user;
+    const instituteId = typeof user?.institute_id === 'string' ? user.institute_id : '';
+    const recordId = String(req.params[paramName] || '').trim();
+    if (!instituteId || !UUID_REGEX.test(recordId)) {
+        next();
+        return;
+    }
+    try {
+        await (0, ensureBranchSchema_1.ensureBranchSchema)();
+        if (entity === 'course') {
+            const cParams = [instituteId, recordId];
+            const cSql = await (0, userScope_1.buildCourseScopeCondition)(db_1.default, instituteId, scope, 'c.id', 'c.branch_id', cParams);
+            const existsRes = await db_1.default.query(`SELECT 1 FROM public.courses c WHERE c.id = $2::uuid AND c.institute_id = $1::uuid LIMIT 1`, [instituteId, recordId]);
+            if (existsRes.rows.length === 0) {
+                next();
+                return;
+            }
+            const scopedRes = await db_1.default.query(`SELECT 1 FROM public.courses c WHERE c.institute_id = $1::uuid AND c.id = $2::uuid ${cSql} LIMIT 1`, cParams);
+            if (scopedRes.rows.length === 0) {
+                res.status(403).json({
+                    success: false,
+                    message: 'Permission denied: this course belongs to another branch or batch outside your assigned scope.',
+                });
+                return;
+            }
+            next();
+            return;
+        }
+        if (entity === 'subject') {
+            const sParams = [instituteId, recordId];
+            const sSql = await (0, userScope_1.buildSubjectScopeCondition)(db_1.default, instituteId, scope, 's.id', sParams);
+            const existsRes = await db_1.default.query(`SELECT 1 FROM public.subjects s WHERE s.id = $2::uuid AND s.institute_id = $1::uuid LIMIT 1`, [instituteId, recordId]);
+            if (existsRes.rows.length === 0) {
+                next();
+                return;
+            }
+            const scopedRes = await db_1.default.query(`SELECT 1 FROM public.subjects s WHERE s.institute_id = $1::uuid AND s.id = $2::uuid ${sSql} LIMIT 1`, sParams);
+            if (scopedRes.rows.length === 0) {
+                res.status(403).json({
+                    success: false,
+                    message: 'Permission denied: this subject belongs to another branch or batch outside your assigned scope.',
+                });
+                return;
+            }
+            next();
+            return;
+        }
+        let row;
+        switch (entity) {
+            case 'application': {
+                const r = await db_1.default.query(`SELECT branch_id, batch_id, course_id FROM public.applications WHERE id = $1::uuid AND institute_id = $2::uuid LIMIT 1`, [recordId, instituteId]);
+                row = r.rows[0];
+                break;
+            }
+            case 'enquiry': {
+                const r = await db_1.default.query(`SELECT branch_id, batch_id, course_id FROM public.enquiries WHERE id = $1::uuid AND institute_id = $2::uuid LIMIT 1`, [recordId, instituteId]);
+                row = r.rows[0];
+                break;
+            }
+            case 'student': {
+                const r = await db_1.default.query(`SELECT COALESCE(s.branch_id, a.branch_id) AS branch_id,
+                    COALESCE(s.batch_id, a.batch_id) AS batch_id,
+                    COALESCE(s.course_id, a.course_id) AS course_id,
+                    s.id AS student_uuid
+             FROM public.students s
+             LEFT JOIN public.applications a ON a.id = s.application_id
+             WHERE (s.id = $1::uuid OR s.application_id = $1::uuid) AND s.institute_id = $2::uuid
+             LIMIT 1`, [recordId, instituteId]);
+                row = r.rows[0];
+                if (!row) {
+                    const appRes = await db_1.default.query(`SELECT branch_id, batch_id, course_id FROM public.applications WHERE id = $1::uuid AND institute_id = $2::uuid LIMIT 1`, [recordId, instituteId]);
+                    row = appRes.rows[0];
+                }
+                break;
+            }
+            case 'payment': {
+                const r = await db_1.default.query(`SELECT COALESCE(s.branch_id, a.branch_id) AS branch_id,
+                    COALESCE(s.batch_id, a.batch_id) AS batch_id,
+                    COALESCE(p.course_id, a.course_id) AS course_id,
+                    s.id AS student_uuid
+             FROM public.payments p
+             LEFT JOIN public.applications a ON a.id = p.application_id
+             LEFT JOIN public.students s ON (p.student_id IS NOT NULL AND s.id = p.student_id)
+                OR (p.student_id IS NULL AND s.application_id = p.application_id)
+             WHERE p.id = $1::uuid AND p.institute_id = $2::uuid
+             LIMIT 1`, [recordId, instituteId]);
+                row = r.rows[0];
+                break;
+            }
+            case 'adjustment': {
+                const r = await db_1.default.query(`SELECT COALESCE(s.branch_id, a.branch_id) AS branch_id,
+                    COALESCE(s.batch_id, a.batch_id) AS batch_id,
+                    a.course_id,
+                    s.id AS student_uuid
+             FROM public.fee_adjustments fa
+             JOIN public.applications a ON a.id = fa.application_id
+             LEFT JOIN public.students s ON s.application_id = a.id
+             WHERE fa.id = $1::uuid AND fa.institute_id = $2::uuid
+             LIMIT 1`, [recordId, instituteId]);
+                row = r.rows[0];
+                break;
+            }
+            case 'batch': {
+                const r = await db_1.default.query(`SELECT branch_id, id AS batch_id, course_id FROM public.batches WHERE id = $1::uuid AND institute_id = $2::uuid LIMIT 1`, [recordId, instituteId]);
+                row = r.rows[0];
+                break;
+            }
+            case 'exam': {
+                const r = await db_1.default.query(`SELECT COALESCE(e.branch_id, b.branch_id) AS branch_id, e.batch_id, e.course_id
+             FROM public.student_exams e
+             LEFT JOIN public.batches b ON b.id = e.batch_id
+             WHERE e.id = $1::uuid AND e.institute_id = $2::uuid
+             LIMIT 1`, [recordId, instituteId]);
+                row = r.rows[0];
+                break;
+            }
+        }
+        if (!row) {
+            next();
+            return;
+        }
+        let allowed = await (0, userScope_1.canAccessScopedRecord)(db_1.default, instituteId, scope, row.branch_id, row.batch_id, {
+            recordCourseId: row.course_id,
+        });
+        if (!allowed && row.student_uuid && (entity === 'student' || entity === 'payment' || entity === 'adjustment')) {
+            const enrRes = await db_1.default.query(`SELECT COALESCE(se.branch_id, b.branch_id, st.branch_id) AS eff_branch_id,
+                  se.batch_id,
+                  COALESCE(se.course_id, b.course_id, st.course_id) AS eff_course_id
+           FROM public.student_enrollments se
+           JOIN public.students st ON st.id = se.student_id
+           LEFT JOIN public.batches b ON b.id = se.batch_id
+           WHERE se.student_id = $1::uuid AND se.institute_id = $2::uuid
+             AND LOWER(COALESCE(se.status, 'active')) = 'active'`, [row.student_uuid, instituteId]);
+            for (const enr of enrRes.rows) {
+                if (await (0, userScope_1.canAccessScopedRecord)(db_1.default, instituteId, scope, enr.eff_branch_id, enr.batch_id, {
+                    recordCourseId: enr.eff_course_id,
+                })) {
+                    allowed = true;
+                    break;
+                }
+            }
+        }
+        if (!allowed) {
+            res.status(403).json({
+                success: false,
+                message: 'Permission denied: this record belongs to another branch or batch outside your assigned scope.',
+            });
+            return;
+        }
+        next();
+    }
+    catch (err) {
+        next(err);
+    }
+};
+exports.requireRecordScope = requireRecordScope;
+//# sourceMappingURL=requireTenantPermission.js.map

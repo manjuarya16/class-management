@@ -1,0 +1,1 @@
+{"version":3,"file":"updateInstitutionBody.d.ts","sourceRoot":"","sources":["../../../src/interfaces/institution/updateInstitutionBody.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,qBAAqB,EAAE,MAAM,yBAAyB,CAAC;AAErE,MAAM,MAAM,qBAAqB,GAAG,IAAI,CACtC,qBAAqB,EACrB,YAAY,GAAG,aAAa,GAAG,gBAAgB,CAChD,CAAC"}
